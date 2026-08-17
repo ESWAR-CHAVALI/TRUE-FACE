@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose an Option</title>
+    <style>
+        /* Reset some default styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling for purple theme and background image */
+        body {
+            font-family: Arial, sans-serif;
+            background: url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        /* Top Text Styling */
+        .header {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .subheader {
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: #ffffff;
+        }
+
+        /* Container holding all the glass boxes */
+        .container {
+            margin-top: 150px;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Glass box styles */
+        .glass-box {
+            width: 250px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            color: white;
+            transition: transform 0.3s ease;
+            background-color: rgba(102, 0, 204, 0.7); /* Purple tint */
+        }
+
+        .glass-box:hover {
+            transform: scale(1.05);
+        }
+
+        /* Heading styles */
+        .glass-box h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        /* Paragraph text */
+        .glass-box p {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Button styles */
+        .button {
+            text-decoration: none;
+            background-color: #6a1b9a; /* Purple button */
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #4a148c; /* Darker purple on hover */
+        }
+
+        /* Add responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .glass-box {
+                width: 80%;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="glass-box" id="video">
+            <h2>Video</h2>
+            <p>Supports: MP4, MKV, AVI</p>
+            <a href="video_page.html" class="button">Choose Video</a>
+        </div>
+        
+        <div class="glass-box" id="audio">
+            <h2>Audio</h2>
+            <p>Supports: MP3, WAV, FLAC</p>
+            <a href="audio_page.html" class="button">Choose Audio</a>
+        </div>
+        
+        <div class="glass-box" id="conversation">
+            <h2>Conversation</h2>
+            <p>Supports: TXT, DOCX, PDF</p>
+            <a href="conversation_page.html" class="button">Choose Conversation</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scam Analysis Graphs</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .chart {
+            flex: 1 1 45%;
+            min-width: 300px;
+            height: 600px; /* Standardize the height for all containers */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        canvas {
+            width: 80%;
+            height: auto;
+        }
+        .pieChart{
+            height: 30%;
+        }
+        .barChart{
+            height: 70%;
+        }
+    </style>
+</head>
+<body>
+    <h1>Scam Analysis Graphs</h1>
+
+    <div class="chart-container">
+        <div class="chart">
+            <h2>Pie Chart: Scam Statements Ratio</h2>
+            <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="chart">
+            <h2>Bar Chart: Word Count Comparison</h2>
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Data for the Pie Chart
+        const pieData = {
+            labels: ['Scam Statements', 'Total Statements'],
+            datasets: [{
+                label: 'Scam Statements Ratio',
+                data: [3, 5], // Example: 3 scam statements out of 5 total statements by the scammer
+                backgroundColor: ['#dc3545', '#ffc107'],
+                hoverOffset: 4
+            }]
+        };
+
+        const pieConfig = {
+            type: 'pie',
+            data: pieData,
+            options: {
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                }
+            }
+        };
+
+        // Render Pie Chart
+        const pieChart = new Chart(
+            document.getElementById('pieChart'),
+            pieConfig
+        );
+
+        // Data for the Bar Chart
+        const barData = {
+            labels: ['Scammer', 'Normal Person'],
+            datasets: [{
+                label: 'Word Count',
+                data: [42, 20], // Example: 42 words by scammer and 20 by normal person
+                backgroundColor: ['#dc3545', '#007bff']
+            }]
+        };
+
+        const barConfig = {
+            type: 'bar',
+            data: barData,
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        };
+
+        // Render Bar Chart
+        const barChart = new Chart(
+            document.getElementById('barChart'),
+            barConfig
+        );
+    </script>
+</body>
+</html>
